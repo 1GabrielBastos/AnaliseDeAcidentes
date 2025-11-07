@@ -1,0 +1,54 @@
+{
+  "graficos": [
+    {
+      "id": "risco_regiao",
+      "titulo": "Risco por Regi\u00e3o",
+      "arquivo": "risco_regiao.html"
+    },
+    {
+      "id": "top10_estados",
+      "titulo": "Top 10 Estados Perigosos",
+      "arquivo": "top10_estados.html"
+    },
+    {
+      "id": "distribuicao_idade",
+      "titulo": "Distribui\u00e7\u00e3o por Idade",
+      "arquivo": "distribuicao_idade.html"
+    },
+    {
+      "id": "analise_genero",
+      "titulo": "An\u00e1lise por G\u00eanero",
+      "arquivo": "analise_genero.html"
+    },
+    {
+      "id": "curva_roc",
+      "titulo": "Curva ROC",
+      "arquivo": "curva_roc.html"
+    },
+    {
+      "id": "matriz_confusao",
+      "titulo": "Matriz de Confus\u00e3o",
+      "arquivo": "matriz_confusao.html"
+    },
+    {
+      "id": "distribuicao_probabilidades",
+      "titulo": "Distribui\u00e7\u00e3o de Probabilidades",
+      "arquivo": "distribuicao_probabilidades.html"
+    },
+    {
+      "id": "top15_municipios",
+      "titulo": "Top 15 Munic\u00edpios Perigosos",
+      "arquivo": "top15_municipios.html"
+    },
+    {
+      "id": "importancia_features",
+      "titulo": "Import\u00e2ncia das Features",
+      "arquivo": "importancia_features.html"
+    },
+    {
+      "id": "top_roubados_susep",
+      "titulo": "Ve\u00edculos Mais Roubados",
+      "arquivo": "top_roubados_susep.html"
+    }
+  ]
+}

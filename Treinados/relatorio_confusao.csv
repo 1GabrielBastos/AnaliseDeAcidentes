@@ -1,0 +1,5 @@
+Métrica,Valor,Descrição
+Verdadeiros Negativos,28900,Risco Baixo identificado corretamente
+Falsos Positivos,981,Risco Baixo identificado como Grave (cliente paga mais)
+Falsos Negativos,155,Risco Grave identificado como Baixo (seguradora perde)
+Verdadeiros Positivos,661,Risco Grave identificado corretamente

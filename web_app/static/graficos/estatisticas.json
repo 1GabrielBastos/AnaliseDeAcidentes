@@ -1,0 +1,18 @@
+{
+  "total_registros": 153503,
+  "total_acidentes": 84726,
+  "total_obitos": 4091,
+  "casos_graves": 4082,
+  "casos_leves": 149419,
+  "taxa_mortalidade": 2.6650944932672322,
+  "estados_unicos": 2,
+  "municipios_unicos": 121,
+  "por_genero": {
+    "masculino": 114956,
+    "feminino": 38039
+  },
+  "por_regiao": {
+    "NORTE": 145501,
+    "NORDESTE": 7984
+  }
+}

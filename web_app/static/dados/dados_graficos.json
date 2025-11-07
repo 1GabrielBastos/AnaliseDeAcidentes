@@ -1,0 +1,620 @@
+{
+  "ranking_regiao": [
+    {
+      "regiao": "NORDESTE",
+      "total_graves": 6421,
+      "taxa_risco": 0.22678628191996608,
+      "total_acidentes": 28313,
+      "percentual": 22.68
+    },
+    {
+      "regiao": "CENTRO-OESTE",
+      "total_graves": 399,
+      "taxa_risco": 0.031506632975363234,
+      "total_acidentes": 12664,
+      "percentual": 3.15
+    },
+    {
+      "regiao": "SUDESTE",
+      "total_graves": 262,
+      "taxa_risco": 0.027365782327135994,
+      "total_acidentes": 9574,
+      "percentual": 2.74
+    },
+    {
+      "regiao": "SUL",
+      "total_graves": 107,
+      "taxa_risco": 0.02202099197365713,
+      "total_acidentes": 4859,
+      "percentual": 2.2
+    },
+    {
+      "regiao": "NORTE",
+      "total_graves": 924,
+      "taxa_risco": 0.005685803950526121,
+      "total_acidentes": 162510,
+      "percentual": 0.57
+    }
+  ],
+  "ranking_estado_top10": [
+    {
+      "uf": "AL",
+      "total_graves": 3270,
+      "taxa_risco": 0.4095691382765531,
+      "total_acidentes": 7984,
+      "percentual": 40.96
+    },
+    {
+      "uf": "PE",
+      "total_graves": 216,
+      "taxa_risco": 0.16615384615384615,
+      "total_acidentes": 1300,
+      "percentual": 16.62
+    },
+    {
+      "uf": "PI",
+      "total_graves": 174,
+      "taxa_risco": 0.16338028169014085,
+      "total_acidentes": 1065,
+      "percentual": 16.34
+    },
+    {
+      "uf": "PB",
+      "total_graves": 275,
+      "taxa_risco": 0.16330166270783847,
+      "total_acidentes": 1684,
+      "percentual": 16.33
+    },
+    {
+      "uf": "MA",
+      "total_graves": 682,
+      "taxa_risco": 0.15732410611303344,
+      "total_acidentes": 4335,
+      "percentual": 15.73
+    },
+    {
+      "uf": "BA",
+      "total_graves": 477,
+      "taxa_risco": 0.15634218289085547,
+      "total_acidentes": 3051,
+      "percentual": 15.63
+    },
+    {
+      "uf": "RN",
+      "total_graves": 558,
+      "taxa_risco": 0.15439955727725513,
+      "total_acidentes": 3614,
+      "percentual": 15.44
+    },
+    {
+      "uf": "CE",
+      "total_graves": 209,
+      "taxa_risco": 0.14635854341736695,
+      "total_acidentes": 1428,
+      "percentual": 14.64
+    },
+    {
+      "uf": "SE",
+      "total_graves": 560,
+      "taxa_risco": 0.14537902388369678,
+      "total_acidentes": 3852,
+      "percentual": 14.54
+    },
+    {
+      "uf": "MS",
+      "total_graves": 173,
+      "taxa_risco": 0.034641569883860635,
+      "total_acidentes": 4994,
+      "percentual": 3.46
+    }
+  ],
+  "ranking_municipio_top20": [
+    {
+      "municipio": "DELMIRO GOUVEIA",
+      "uf": "AL",
+      "total_graves": 61,
+      "taxa_risco": 1.0,
+      "total_acidentes": 61,
+      "percentual": 100.0
+    },
+    {
+      "municipio": "PIACABUCU",
+      "uf": "AL",
+      "total_graves": 52,
+      "taxa_risco": 0.9811320754716981,
+      "total_acidentes": 53,
+      "percentual": 98.11
+    },
+    {
+      "municipio": "UNIAO DOS PALMARES",
+      "uf": "AL",
+      "total_graves": 64,
+      "taxa_risco": 0.9411764705882353,
+      "total_acidentes": 68,
+      "percentual": 94.12
+    },
+    {
+      "municipio": "AGUA BRANCA",
+      "uf": "AL",
+      "total_graves": 45,
+      "taxa_risco": 0.8823529411764706,
+      "total_acidentes": 51,
+      "percentual": 88.24
+    },
+    {
+      "municipio": "CORURIPE",
+      "uf": "AL",
+      "total_graves": 93,
+      "taxa_risco": 0.8611111111111112,
+      "total_acidentes": 108,
+      "percentual": 86.11
+    },
+    {
+      "municipio": "SANTANA DO IPANEMA",
+      "uf": "AL",
+      "total_graves": 66,
+      "taxa_risco": 0.8461538461538461,
+      "total_acidentes": 78,
+      "percentual": 84.62
+    },
+    {
+      "municipio": "ATALAIA",
+      "uf": "AL",
+      "total_graves": 47,
+      "taxa_risco": 0.8392857142857143,
+      "total_acidentes": 56,
+      "percentual": 83.93
+    },
+    {
+      "municipio": "SAO JOSE DA TAPERA",
+      "uf": "AL",
+      "total_graves": 46,
+      "taxa_risco": 0.8363636363636363,
+      "total_acidentes": 55,
+      "percentual": 83.64
+    },
+    {
+      "municipio": "SAO MIGUEL DOS CAMPOS",
+      "uf": "AL",
+      "total_graves": 55,
+      "taxa_risco": 0.8088235294117647,
+      "total_acidentes": 68,
+      "percentual": 80.88
+    },
+    {
+      "municipio": "JUNQUEIRO",
+      "uf": "AL",
+      "total_graves": 39,
+      "taxa_risco": 0.78,
+      "total_acidentes": 50,
+      "percentual": 78.0
+    },
+    {
+      "municipio": "PALMEIRA DOS INDIOS",
+      "uf": "AL",
+      "total_graves": 68,
+      "taxa_risco": 0.7640449438202247,
+      "total_acidentes": 89,
+      "percentual": 76.4
+    },
+    {
+      "municipio": "PORTO CALVO",
+      "uf": "AL",
+      "total_graves": 40,
+      "taxa_risco": 0.6451612903225806,
+      "total_acidentes": 62,
+      "percentual": 64.52
+    },
+    {
+      "municipio": "LIMOEIRO DE ANADIA",
+      "uf": "AL",
+      "total_graves": 53,
+      "taxa_risco": 0.6235294117647059,
+      "total_acidentes": 85,
+      "percentual": 62.35
+    },
+    {
+      "municipio": "GIRAU DO PONCIANO",
+      "uf": "AL",
+      "total_graves": 71,
+      "taxa_risco": 0.6228070175438597,
+      "total_acidentes": 114,
+      "percentual": 62.28
+    },
+    {
+      "municipio": "TAQUARANA",
+      "uf": "AL",
+      "total_graves": 49,
+      "taxa_risco": 0.6125,
+      "total_acidentes": 80,
+      "percentual": 61.25
+    },
+    {
+      "municipio": "CRAIBAS",
+      "uf": "AL",
+      "total_graves": 48,
+      "taxa_risco": 0.5925925925925926,
+      "total_acidentes": 81,
+      "percentual": 59.26
+    },
+    {
+      "municipio": "SAO SEBASTIAO",
+      "uf": "AL",
+      "total_graves": 67,
+      "taxa_risco": 0.5826086956521739,
+      "total_acidentes": 115,
+      "percentual": 58.26
+    },
+    {
+      "municipio": "TEOTONIO VILELA",
+      "uf": "AL",
+      "total_graves": 30,
+      "taxa_risco": 0.5454545454545454,
+      "total_acidentes": 55,
+      "percentual": 54.55
+    },
+    {
+      "municipio": "RIO LARGO",
+      "uf": "AL",
+      "total_graves": 54,
+      "taxa_risco": 0.5242718446601942,
+      "total_acidentes": 103,
+      "percentual": 52.43
+    },
+    {
+      "municipio": "IGACI",
+      "uf": "AL",
+      "total_graves": 46,
+      "taxa_risco": 0.4842105263157895,
+      "total_acidentes": 95,
+      "percentual": 48.42
+    }
+  ],
+  "stats_por_idade": [
+    {
+      "faixa_idade": "MAIOR QUE 80 ANOS",
+      "total_graves": 334,
+      "taxa_risco": 0.06732513606127796,
+      "total_acidentes": 4961,
+      "percentual": 6.73
+    },
+    {
+      "faixa_idade": "ENTRE 70 E 74 ANOS",
+      "total_graves": 416,
+      "taxa_risco": 0.06681657565049791,
+      "total_acidentes": 6226,
+      "percentual": 6.68
+    },
+    {
+      "faixa_idade": "ENTRE 75 E 79 ANOS",
+      "total_graves": 343,
+      "taxa_risco": 0.06464379947229551,
+      "total_acidentes": 5306,
+      "percentual": 6.46
+    },
+    {
+      "faixa_idade": "ENTRE 1 E 17 ANOS",
+      "total_graves": 455,
+      "taxa_risco": 0.06352087114337568,
+      "total_acidentes": 7163,
+      "percentual": 6.35
+    },
+    {
+      "faixa_idade": "ENTRE 65 E 69 ANOS",
+      "total_graves": 394,
+      "taxa_risco": 0.0518421052631579,
+      "total_acidentes": 7600,
+      "percentual": 5.18
+    },
+    {
+      "faixa_idade": "ENTRE 60 E 64 ANOS",
+      "total_graves": 435,
+      "taxa_risco": 0.04718516108037748,
+      "total_acidentes": 9219,
+      "percentual": 4.72
+    },
+    {
+      "faixa_idade": "ENTRE 55 E 59 ANOS",
+      "total_graves": 519,
+      "taxa_risco": 0.045028630921395106,
+      "total_acidentes": 11526,
+      "percentual": 4.5
+    },
+    {
+      "faixa_idade": "ENTRE 50 E 54 ANOS",
+      "total_graves": 573,
+      "taxa_risco": 0.03910995836461675,
+      "total_acidentes": 14651,
+      "percentual": 3.91
+    },
+    {
+      "faixa_idade": "ENTRE 18 E 24 ANOS",
+      "total_graves": 1038,
+      "taxa_risco": 0.03574257084811129,
+      "total_acidentes": 29041,
+      "percentual": 3.57
+    },
+    {
+      "faixa_idade": "ENTRE 45 E 49 ANOS",
+      "total_graves": 587,
+      "taxa_risco": 0.032500968938596976,
+      "total_acidentes": 18061,
+      "percentual": 3.25
+    },
+    {
+      "faixa_idade": "ENTRE 30 E 34 ANOS",
+      "total_graves": 833,
+      "taxa_risco": 0.030288706275907205,
+      "total_acidentes": 27502,
+      "percentual": 3.03
+    },
+    {
+      "faixa_idade": "ENTRE 40 E 44 ANOS",
+      "total_graves": 661,
+      "taxa_risco": 0.029031974701335207,
+      "total_acidentes": 22768,
+      "percentual": 2.9
+    },
+    {
+      "faixa_idade": "ENTRE 35 E 39 ANOS",
+      "total_graves": 751,
+      "taxa_risco": 0.028676161747298486,
+      "total_acidentes": 26189,
+      "percentual": 2.87
+    },
+    {
+      "faixa_idade": "ENTRE 25 E 29 ANOS",
+      "total_graves": 774,
+      "taxa_risco": 0.027935178835673296,
+      "total_acidentes": 27707,
+      "percentual": 2.79
+    }
+  ],
+  "stats_por_genero": [
+    {
+      "genero": "DESCONHECIDO",
+      "total_graves": 6,
+      "taxa_risco": 0.012048192771084338,
+      "total_acidentes": 498,
+      "percentual": 1.2
+    },
+    {
+      "genero": "FEMININO",
+      "total_graves": 2600,
+      "taxa_risco": 0.03704653614887008,
+      "total_acidentes": 70182,
+      "percentual": 3.7
+    },
+    {
+      "genero": "MASCULINO",
+      "total_graves": 5507,
+      "taxa_risco": 0.0374015213257267,
+      "total_acidentes": 147240,
+      "percentual": 3.74
+    }
+  ],
+  "top20_veiculos_roubados": [
+    {
+      "modelo": "AUDI RS4",
+      "indice_roubo": 137.22
+    },
+    {
+      "modelo": "LADA LAIKA",
+      "indice_roubo": 106.1
+    },
+    {
+      "modelo": "GAS GAS MOTOS - TODAS",
+      "indice_roubo": 72.28
+    },
+    {
+      "modelo": "CITROEN EVASION",
+      "indice_roubo": 61.34
+    },
+    {
+      "modelo": "SUZUKI BALENO",
+      "indice_roubo": 37.9
+    },
+    {
+      "modelo": "GARINI MOTOS - TODAS",
+      "indice_roubo": 37.06
+    },
+    {
+      "modelo": "CITROEN XANTIA",
+      "indice_roubo": 32.4
+    },
+    {
+      "modelo": "AUDI A7",
+      "indice_roubo": 31.36
+    },
+    {
+      "modelo": "PEUGEOT 306",
+      "indice_roubo": 26.47
+    },
+    {
+      "modelo": "AUDI RS3",
+      "indice_roubo": 26.18
+    },
+    {
+      "modelo": "HUSQVARNA MOTOS ACIMA DE 450CC",
+      "indice_roubo": 24.56
+    },
+    {
+      "modelo": "FYM MOTOS - TODAS",
+      "indice_roubo": 18.4
+    },
+    {
+      "modelo": "PEUGEOT 106",
+      "indice_roubo": 17.66
+    },
+    {
+      "modelo": "AUDI S4",
+      "indice_roubo": 17.37
+    },
+    {
+      "modelo": "TOYOTA - OUTROS",
+      "indice_roubo": 16.86
+    },
+    {
+      "modelo": "AUDI TT",
+      "indice_roubo": 15.34
+    },
+    {
+      "modelo": "IVECO EUROTRAKKER",
+      "indice_roubo": 14.94
+    },
+    {
+      "modelo": "RENAULT LAGUNA",
+      "indice_roubo": 14.52
+    },
+    {
+      "modelo": "DAFRA",
+      "indice_roubo": 14.46
+    },
+    {
+      "modelo": "FIAT TIPO",
+      "indice_roubo": 14.21
+    }
+  ],
+  "probabilidades_top20": [
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 18 E 24 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 37.45,
+      "total_casos": 1669
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 30 E 34 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 29.9,
+      "total_casos": 1736
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 25 E 29 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 27.24,
+      "total_casos": 1630
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 45 E 49 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 25.6,
+      "total_casos": 1367
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 1 E 17 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 25.18,
+      "total_casos": 830
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 50 E 54 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 24.96,
+      "total_casos": 1226
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 40 E 44 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 24.87,
+      "total_casos": 1536
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 35 E 39 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 24.51,
+      "total_casos": 1669
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 55 E 59 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 24.07,
+      "total_casos": 1126
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 60 E 64 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 22.72,
+      "total_casos": 1030
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 70 E 74 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 21.47,
+      "total_casos": 787
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 65 E 69 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 21.27,
+      "total_casos": 879
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 18 E 24 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 20.98,
+      "total_casos": 877
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 75 E 79 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 20.43,
+      "total_casos": 744
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 70 E 74 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 20.21,
+      "total_casos": 777
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 55 E 59 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 19.97,
+      "total_casos": 771
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 25 E 29 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 19.91,
+      "total_casos": 869
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 35 E 39 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 18.86,
+      "total_casos": 891
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "MAIOR QUE 80 ANOS",
+      "genero": "MASCULINO",
+      "probabilidade": 18.56,
+      "total_casos": 765
+    },
+    {
+      "regiao": "NORDESTE",
+      "faixa_idade": "ENTRE 1 E 17 ANOS",
+      "genero": "FEMININO",
+      "probabilidade": 17.89,
+      "total_casos": 760
+    }
+  ]
+}

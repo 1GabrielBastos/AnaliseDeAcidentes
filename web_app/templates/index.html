@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguro Auto - Simulador de Preços</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .stats-button {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .stats-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            background: #f8f9fa;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .modelo-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: white;
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1000;
+            margin-top: 5px;
+        }
+
+        .modelo-results.show {
+            display: block;
+        }
+
+        .modelo-item {
+            padding: 12px;
+            cursor: pointer;
+            border-bottom: 1px solid #f0f0f0;
+            transition: background 0.2s;
+        }
+
+        .modelo-item:hover {
+            background: #f8f9ff;
+        }
+
+        .modelo-item:last-child {
+            border-bottom: none;
+        }
+
+        .modelo-nome {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .modelo-indice {
+            font-size: 0.9em;
+            color: #666;
+            margin-left: 10px;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .resultado-card {
+            display: none;
+        }
+
+        .resultado-card.show {
+            display: block;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .alert-danger {
+            background: #fee;
+            color: #c33;
+            border: 2px solid #fcc;
+        }
+
+        .alert-success {
+            background: #efe;
+            color: #3c3;
+            border: 2px solid #cfc;
+        }
+
+        .preco-destaque {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .preco-destaque .valor {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .preco-destaque .label {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .info-item {
+            background: #f8f9ff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item .label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .info-item .value {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .risco-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .risco-baixo {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .risco-medio {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .risco-alto {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .detalhes-calculo {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .detalhes-calculo h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .calculo-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .calculo-item:last-child {
+            border-bottom: none;
+            font-weight: bold;
+            font-size: 1.2em;
+            padding-top: 15px;
+            border-top: 2px solid #667eea;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Seguro Auto</h1>
+            <p>Simulador Inteligente de Preços com Machine Learning</p>
+            <div style="margin-top: 15px;">
+                <a href="/estatisticas" style="display: inline-block; background: white; color: #667eea; padding: 12px 30px; border-radius: 25px; text-decoration: none; font-weight: 600; transition: all 0.3s;">
+                    📊 Ver Estatísticas e Gráficos
+                </a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- FORMULÁRIO -->
+            <div class="card">
+                <h2>📋 Dados do Seguro</h2>
+                
+                <form id="formSeguro">
+                    <div class="form-group">
+                        <label for="faixa_idade">Faixa de Idade *</label>
+                        <select id="faixa_idade" name="faixa_idade" required>
+                            <option value="">Selecione...</option>
+                            <option value="ENTRE 18 E 24 ANOS">18 a 24 anos</option>
+                            <option value="ENTRE 25 E 29 ANOS">25 a 29 anos</option>
+                            <option value="ENTRE 30 E 34 ANOS">30 a 34 anos</option>
+                            <option value="ENTRE 35 E 39 ANOS">35 a 39 anos</option>
+                            <option value="ENTRE 40 E 44 ANOS">40 a 44 anos</option>
+                            <option value="ENTRE 45 E 49 ANOS">45 a 49 anos</option>
+                            <option value="ENTRE 50 E 54 ANOS">50 a 54 anos</option>
+                            <option value="ENTRE 55 E 59 ANOS">55 a 59 anos</option>
+                            <option value="ENTRE 60 E 64 ANOS">60 a 64 anos</option>
+                            <option value="ACIMA DE 64 ANOS">Acima de 64 anos</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="genero">Gênero *</label>
+                        <select id="genero" name="genero" required>
+                            <option value="">Selecione...</option>
+                            <option value="MASCULINO">Masculino</option>
+                            <option value="FEMININO">Feminino</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uf">Estado (UF) *</label>
+                        <select id="uf" name="uf" required>
+                            <option value="">Selecione...</option>
+                            <option value="AC">Acre</option>
+                            <option value="AL">Alagoas</option>
+                            <option value="AM">Amazonas</option>
+                            <option value="BA">Bahia</option>
+                            <option value="CE">Ceará</option>
+                            <option value="DF">Distrito Federal</option>
+                            <option value="ES">Espírito Santo</option>
+                            <option value="GO">Goiás</option>
+                            <option value="MA">Maranhão</option>
+                            <option value="MG">Minas Gerais</option>
+                            <option value="MS">Mato Grosso do Sul</option>
+                            <option value="MT">Mato Grosso</option>
+                            <option value="PA">Pará</option>
+                            <option value="PB">Paraíba</option>
+                            <option value="PE">Pernambuco</option>
+                            <option value="PI">Piauí</option>
+                            <option value="PR">Paraná</option>
+                            <option value="RJ">Rio de Janeiro</option>
+                            <option value="RN">Rio Grande do Norte</option>
+                            <option value="RO">Rondônia</option>
+                            <option value="RR">Roraima</option>
+                            <option value="RS">Rio Grande do Sul</option>
+                            <option value="SC">Santa Catarina</option>
+                            <option value="SE">Sergipe</option>
+                            <option value="SP">São Paulo</option>
+                            <option value="TO">Tocantins</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="municipio">Município *</label>
+                        <input type="text" id="municipio" name="municipio" placeholder="Ex: São Paulo" required>
+                    </div>
+
+                    <div class="form-group search-box">
+                        <label for="busca_modelo">Modelo do Veículo *</label>
+                        <input type="text" id="busca_modelo" placeholder="Digite para buscar (Ex: GOL, CIVIC)" autocomplete="off">
+                        <input type="hidden" id="modelo_veiculo" name="modelo_veiculo" required>
+                        <div class="modelo-results" id="modeloResults"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="valor_veiculo">Valor do Veículo (FIPE) *</label>
+                        <input type="number" id="valor_veiculo" name="valor_veiculo" placeholder="Ex: 50000" min="1" step="1" required>
+                    </div>
+
+                    <div class="loading" id="loading">
+                        <div class="spinner"></div>
+                        <p style="margin-top: 10px; color: #667eea;">Calculando...</p>
+                    </div>
+
+                    <button type="submit" class="btn" id="btnCalcular">
+                        💰 Calcular Preço do Seguro
+                    </button>
+                </form>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="card resultado-card" id="resultadoCard">
+                <h2>📊 Resultado da Simulação</h2>
+                
+                <div id="alertError" class="alert alert-danger" style="display: none;"></div>
+
+                <div class="preco-destaque">
+                    <div class="label">Preço do Seguro</div>
+                    <div class="valor" id="precoAnual">R$ 0,00</div>
+                    <div class="label">ou <span id="precoMensal">R$ 0,00</span> por mês</div>
+                </div>
+
+                <div style="text-align: center; margin: 20px 0;">
+                    <div class="label" style="margin-bottom: 10px; font-weight: 600;">Classificação de Risco</div>
+                    <span class="risco-badge" id="riscoBadge">-</span>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="label">Localização</div>
+                        <div class="value" id="infoLocalizacao">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Veículo</div>
+                        <div class="value" id="infoVeiculo">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Probabilidade Risco Grave</div>
+                        <div class="value" id="infoProbRisco">-</div>
+                    </div>
+                    <div class="info-item">
+                        <div class="label">Índice de Roubo/Furto</div>
+                        <div class="value" id="infoIndiceSusep">-</div>
+                    </div>
+                </div>
+
+                <div class="detalhes-calculo">
+                    <h3>📝 Detalhes do Cálculo</h3>
+                    <div class="calculo-item">
+                        <span>Preço Base (3% do veículo)</span>
+                        <span id="detalheBase">R$ 0,00</span>
+                    </div>
+                    <div class="calculo-item">
+                        <span>+ Risco Localização</span>
+                        <span id="detalheML">R$ 0,00</span>
+                    </div>
+                    <div class="calculo-item">
+                        <span>+ Risco Veículo</span>
+                        <span id="detalheSusep">R$ 0,00</span>
+                    </div>
+                    <div class="calculo-item">
+                        <span>+ Perfil Condutor</span>
+                        <span id="detalheCondutor">R$ 0,00</span>
+                    </div>
+                    <div class="calculo-item">
+                        <span>- Desconto Promocional (15%)</span>
+                        <span id="detalheDesconto">-R$ 0,00</span>
+                    </div>
+                    <div class="calculo-item">
+                        <span>TOTAL ANUAL</span>
+                        <span id="detalheFinal">R$ 0,00</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>🤖 Powered by Machine Learning | 📊 Dados: RENAEST + SUSEP</p>
+            <p style="margin-top: 5px; font-size: 0.9em;">Sistema de Precificação Inteligente de Seguros</p>
+        </div>
+    </div>
+
+    <script>
+        // Busca de modelos
+        const buscaModelo = document.getElementById('busca_modelo');
+        const modeloResults = document.getElementById('modeloResults');
+        const modeloVeiculoHidden = document.getElementById('modelo_veiculo');
+        
+        let timeoutBusca;
+
+        buscaModelo.addEventListener('input', function() {
+            clearTimeout(timeoutBusca);
+            const busca = this.value.trim();
+            
+            if (busca.length < 2) {
+                modeloResults.classList.remove('show');
+                return;
+            }
+
+            timeoutBusca = setTimeout(() => {
+                fetch(`/api/modelos?busca=${encodeURIComponent(busca)}`)
+                    .then(res => res.json())
+                    .then(data => {
+                        if (data.success && data.modelos.length > 0) {
+                            modeloResults.innerHTML = data.modelos.map(m => `
+                                <div class="modelo-item" data-modelo="${m.nome}">
+                                    <span class="modelo-nome">${m.nome}</span>
+                                    <span class="modelo-indice">(Índice: ${m.indice.toFixed(2)}%)</span>
+                                </div>
+                            `).join('');
+                            modeloResults.classList.add('show');
+                            
+                            // Adicionar evento de clique
+                            document.querySelectorAll('.modelo-item').forEach(item => {
+                                item.addEventListener('click', function() {
+                                    const modelo = this.dataset.modelo;
+                                    buscaModelo.value = modelo;
+                                    modeloVeiculoHidden.value = modelo;
+                                    modeloResults.classList.remove('show');
+                                });
+                            });
+                        } else {
+                            modeloResults.innerHTML = '<div class="modelo-item">Nenhum modelo encontrado</div>';
+                            modeloResults.classList.add('show');
+                        }
+                    });
+            }, 300);
+        });
+
+        // Fechar resultados ao clicar fora
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.search-box')) {
+                modeloResults.classList.remove('show');
+            }
+        });
+
+        // Formatação de moeda
+        function formatarMoeda(valor) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(valor);
+        }
+
+        // Submissão do formulário
+        document.getElementById('formSeguro').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                faixa_idade: document.getElementById('faixa_idade').value,
+                genero: document.getElementById('genero').value,
+                uf: document.getElementById('uf').value,
+                municipio: document.getElementById('municipio').value,
+                modelo_veiculo: document.getElementById('modelo_veiculo').value,
+                valor_veiculo: document.getElementById('valor_veiculo').value
+            };
+
+            // Validar modelo
+            if (!formData.modelo_veiculo) {
+                alert('Por favor, selecione um modelo de veículo da lista');
+                return;
+            }
+
+            // Mostrar loading
+            document.getElementById('loading').classList.add('show');
+            document.getElementById('btnCalcular').disabled = true;
+            document.getElementById('resultadoCard').classList.remove('show');
+
+            // Fazer requisição
+            fetch('/api/calcular', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('btnCalcular').disabled = false;
+
+                if (data.success) {
+                    const r = data.resultado;
+                    
+                    // Preços
+                    document.getElementById('precoAnual').textContent = formatarMoeda(r.preco.final);
+                    document.getElementById('precoMensal').textContent = formatarMoeda(r.preco.mensal);
+                    
+                    // Risco
+                    const badge = document.getElementById('riscoBadge');
+                    badge.textContent = `Risco ${r.analise.classificacao}`;
+                    badge.className = 'risco-badge risco-' + r.analise.classificacao.toLowerCase();
+                    
+                    // Informações
+                    document.getElementById('infoLocalizacao').textContent = r.cliente.localizacao;
+                    document.getElementById('infoVeiculo').textContent = r.cliente.veiculo;
+                    document.getElementById('infoProbRisco').textContent = r.analise.prob_risco_grave.toFixed(2) + '%';
+                    document.getElementById('infoIndiceSusep').textContent = r.analise.indice_susep.toFixed(2) + '%';
+                    
+                    // Detalhes
+                    document.getElementById('detalheBase').textContent = formatarMoeda(r.preco.base);
+                    document.getElementById('detalheML').textContent = formatarMoeda(r.preco.com_risco_ml);
+                    document.getElementById('detalheSusep').textContent = formatarMoeda(r.preco.com_susep);
+                    document.getElementById('detalheCondutor').textContent = formatarMoeda(r.preco.com_genero);
+                    document.getElementById('detalheDesconto').textContent = formatarMoeda(r.preco.desconto);
+                    document.getElementById('detalheFinal').textContent = formatarMoeda(r.preco.final);
+                    
+                    // Mostrar resultado
+                    document.getElementById('resultadoCard').classList.add('show');
+                    
+                    // Scroll suave
+                    document.getElementById('resultadoCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                } else {
+                    document.getElementById('alertError').textContent = data.error;
+                    document.getElementById('alertError').style.display = 'block';
+                    document.getElementById('resultadoCard').classList.add('show');
+                }
+            })
+            .catch(error => {
+                document.getElementById('loading').classList.remove('show');
+                document.getElementById('btnCalcular').disabled = false;
+                alert('Erro ao calcular: ' + error.message);
+            });
+        });
+    </script>
+</body>
+</html>
